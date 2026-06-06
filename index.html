@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control de Merienda</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <h1>🍪 Control de Merienda</h1>
+</header>
+
+<nav class="menu">
+    <button class="tab-btn active" data-tab="dashboard">
+        📊 Dashboard
+    </button>
+
+    <button class="tab-btn" data-tab="stock">
+        📦 Stock
+    </button>
+
+    <button class="tab-btn" data-tab="caja">
+    💵 Caja
+</button>
+
+    <button class="tab-btn" data-tab="ventas">
+        💰 Ventas
+    </button>
+
+    <button class="tab-btn" data-tab="gastos">
+        🧾 Gastos
+    </button>
+
+    <button class="tab-btn" data-tab="reinversion">
+        🔄 Reinversión
+    </button>
+
+
+    <button class="tab-btn" data-tab="historial">
+    📅 Historial
+</button>
+</nav>
+
+<main>
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="tab-content active">
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Ventas Totales</h3>
+                <span id="ventasTotales">$0</span>
+            </div>
+
+            <div class="card">
+                <h3>Gastos</h3>
+                <span id="gastosTotales">$0</span>
+            </div>
+
+            <div class="card">
+                <h3>Ganancia Bruta</h3>
+                <span id="gananciaBruta">$0</span>
+            </div>
+
+            <div class="card">
+                <h3>Comisión Vendedor</h3>
+                <span id="comision">$0</span>
+            </div>
+
+            <div class="card">
+                <h3>Reinversión</h3>
+                <span id="reinversionTotal">$0</span>
+            </div>
+
+            <div class="card">
+                <h3>Ganancia a Repartir</h3>
+                <span id="gananciaFinal">$0</span>
+            </div>
+
+            <div class="card">
+                <h3>Ustedes</h3>
+                <span id="parteNosotros">$0</span>
+            </div>
+
+            <div class="card">
+                <h3>Amiga</h3>
+                <span id="parteAmiga">$0</span>
+            </div>
+
+            <div class="card">
+                <h3>Envíos</h3>
+                <span id="enviosTotal">$0</span>
+            </div>
+
+            <div class="card">
+                <h3>Efectivo</h3>
+                <span id="efectivoTotal">$0</span>
+            </div>
+
+            <div class="card">
+                <h3>Transferencias</h3>
+                <span id="transferenciaTotal">$0</span>
+            </div>
+
+            <div class="card">
+                <h3>Stock Actual</h3>
+                <span id="stockResumen">0</span>
+            </div>
+
+
+        </div>
+         <button id="cerrarDia">
+            📅 Cerrar Día
+        </button>
+
+        <div class="card resumen-general">
+
+    <h2>📈 Resumen General</h2>
+
+    <p>
+        Invertido:
+        <strong id="invertidoTotal">
+            $0
+        </strong>
+    </p>
+
+    <p>
+        Vendido:
+        <strong id="vendidoTotal">
+            $0
+        </strong>
+    </p>
+
+    <p>
+        Ganancia:
+        <strong id="gananciaReal">
+            $0
+        </strong>
+    </p>
+
+</div>
+        
+
+    </section>
+
+    <!-- STOCK -->
+
+    <section id="stock" class="tab-content">
+
+        <h2>📦 Stock</h2>
+
+        <form id="formStock">
+
+            <select id="productoStock">
+
+                <option value="Tortita">
+                    Tortita
+                </option>
+
+                <option value="Cookie">
+                    Cookie
+                </option>
+
+                <option value="Budin">
+                    Budín
+                </option>
+
+            </select>
+
+            <input
+                type="number"
+                id="cantidadStock"
+                placeholder="Cantidad"
+                required
+            >
+
+            <button type="submit">
+                Agregar Stock
+            </button>
+
+        </form>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaStock"></tbody>
+
+        </table>
+
+    </section>
+
+    <section id="caja" class="tab-content">
+
+    <h2>💵 Caja Inicial</h2>
+
+    <form id="formCaja">
+
+        <input
+            type="number"
+            id="cajaInicial"
+            placeholder="Caja Inicial"
+        >
+
+        <button type="submit">
+            Guardar Caja
+        </button>
+
+    </form>
+
+</section>
+
+    <!-- VENTAS -->
+
+    <section id="ventas" class="tab-content">
+
+        <h2>💰 Registrar Venta</h2>
+
+        <form id="formVenta">
+
+            <select id="productoVenta">
+
+                <option value="Tortita">
+                    Tortita ($1000)
+                </option>
+
+                <option value="Cookie">
+                    Cookie ($2000)
+                </option>
+
+                <option value="Budin">
+                    Budín ($3500)
+                </option>
+
+            </select>
+
+            <input
+                type="number"
+                id="cantidadVenta"
+                placeholder="Cantidad"
+                required
+            >
+            <input
+                type="number"
+                id="totalVenta"
+                placeholder="Importe cobrado"
+                required
+            >
+
+            <select id="metodoPago">
+                <option value="efectivo">
+                    Efectivo
+                </option>
+
+                <option value="transferencia">
+                    Transferencia
+                </option>
+            </select>
+
+            <label class="check">
+
+                <input
+                    type="checkbox"
+                    id="envio"
+                >
+
+                ¿Hubo envío?
+
+            </label>
+
+            <input
+                type="text"
+                id="observacionVenta"
+                placeholder="Observación (opcional)"
+            >
+
+            <button type="submit">
+                Registrar Venta
+            </button>
+
+        </form>
+
+        <div id="historialVentas"></div>
+
+    </section>
+
+    <!-- GASTOS -->
+
+    <section id="gastos" class="tab-content">
+
+        <h2>🧾 Registrar Gasto</h2>
+
+        <form id="formGasto">
+
+            <input
+                type="text"
+                id="concepto"
+                placeholder="Concepto"
+                required
+            >
+
+            <input
+                type="number"
+                id="montoGasto"
+                placeholder="Monto"
+                required
+            >
+
+            <button type="submit">
+                Guardar Gasto
+            </button>
+
+        </form>
+
+        <div id="historialGastos"></div>
+
+    </section>
+
+    <!-- REINVERSION -->
+
+    <section id="reinversion" class="tab-content">
+
+        <h2>🔄 Reinversión</h2>
+
+        <form id="formReinversion">
+
+            <input
+                type="number"
+                id="montoReinversion"
+                placeholder="Monto"
+                required
+            >
+
+            <button type="submit">
+                Guardar Reinversión
+            </button>
+
+        </form>
+
+        <div id="historialReinversion"></div>
+
+    </section>
+
+    <section id="historial" class="tab-content">
+
+    <h2>📅 Historial</h2>
+
+    <input
+        type="date"
+        id="filtroFecha"
+    >
+    <button id="resetFiltro">
+    Mostrar Todo
+</button>
+
+    <div id="historialCierres"></div>
+
+    <canvas id="graficoVentas"></canvas>
+
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
