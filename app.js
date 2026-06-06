@@ -936,9 +936,21 @@ Ganancia: $${Math.round(ganancia)}
 function cerrarDia(){
 
     const hoy =
-    new Date()
-    .toISOString()
-    .split("T")[0];
+   obtenerFechaArgentina();
+
+   const existeCierre =
+cierres.some(
+    c => c.fecha === hoy
+);
+
+if(existeCierre){
+
+    alert(
+        "Ya existe un cierre para esta fecha."
+    );
+
+    return;
+}
 
     const ventasDelDia =
     ventas
