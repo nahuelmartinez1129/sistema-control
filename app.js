@@ -7,6 +7,26 @@
 // NAVEGACION
 // =========================
 
+function obtenerFechaArgentina(){
+
+    const fecha = new Date();
+
+    const año =
+    fecha.getFullYear();
+
+    const mes =
+    String(
+        fecha.getMonth() + 1
+    ).padStart(2,"0");
+
+    const dia =
+    String(
+        fecha.getDate()
+    ).padStart(2,"0");
+
+    return `${año}-${mes}-${dia}`;
+}
+
 const botones = document.querySelectorAll(".tab-btn");
 const secciones = document.querySelectorAll(".tab-content");
 
@@ -277,9 +297,7 @@ e => {
         observacion,
 
         fecha:
-        new Date()
-        .toISOString()
-        .split("T")[0]
+        obtenerFechaArgentina()
 
     });
 
@@ -388,9 +406,7 @@ e => {
         ),
 
         fecha:
-        new Date()
-        .toISOString()
-        .split("T")[0]
+       obtenerFechaArgentina()
 
     });
 
@@ -464,9 +480,7 @@ e => {
         ),
 
         fecha:
-        new Date()
-        .toISOString()
-        .split("T")[0]
+        obtenerFechaArgentina()
 
     });
 
