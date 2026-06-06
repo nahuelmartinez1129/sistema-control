@@ -858,8 +858,80 @@ document
 )
 ?.addEventListener(
 "click",
-cerrarDia
-);
+() => {
+
+    const hoy =
+    obtenerFechaArgentina();
+
+    const ventasDelDia =
+    ventas
+    .filter(
+        v => v.fecha === hoy
+    )
+    .reduce(
+        (acc,v)=>acc+v.total,
+        0
+    );
+
+    const gastosDelDia =
+    gastos
+    .filter(
+        g => g.fecha === hoy
+    )
+    .reduce(
+        (acc,g)=>acc+g.monto,
+        0
+    );
+
+    const reinversionDelDia =
+    reinversiones
+    .filter(
+        r => r.fecha === hoy
+    )
+    .reduce(
+        (acc,r)=>acc+r.monto,
+        0
+    );
+
+    const gananciaBruta =
+    ventasDelDia -
+    gastosDelDia;
+
+    const comision =
+    gananciaBruta > 0
+    ? gananciaBruta * 0.15
+    : 0;
+
+    const ganancia =
+    gananciaBruta -
+    comision -
+    reinversionDelDia;
+
+    const confirmar =
+    confirm(
+
+`CIERRE DEL DÍA
+
+Ventas: $${ventasDelDia}
+
+Gastos: $${gastosDelDia}
+
+Reinversión: $${reinversionDelDia}
+
+Comisión: $${Math.round(comision)}
+
+Ganancia: $${Math.round(ganancia)}
+
+¿Deseas cerrar el día?`
+
+    );
+
+    if(confirmar){
+
+        cerrarDia();
+    }
+
+});
 
 function cerrarDia(){
 
