@@ -343,3 +343,115 @@ table{
     }
 
 }
+
+/* =========================
+   ACCIONES DEL DIA
+========================= */
+
+.acciones-dia{
+    display:flex;
+    gap:15px;
+    margin:25px 0;
+}
+
+#cerrarDia{
+    flex:1;
+    background:#EBAF2B;
+    color:white;
+}
+
+#cerrarDia:hover{
+    background:#d89b1c;
+}
+
+#eliminarUltimoCierre{
+    flex:1;
+    background:#d9534f;
+    color:white;
+}
+
+#eliminarUltimoCierre:hover{
+    background:#c9302c;
+}
+
+/* =========================
+   RESUMEN GENERAL
+========================= */
+
+.resumen-general{
+    margin-top:20px;
+}
+
+.resumen-general h2{
+    margin-bottom:20px;
+    color:#166D20;
+}
+
+.resumen-general p{
+    margin-bottom:12px;
+    font-size:1rem;
+}
+
+.resumen-general strong{
+    color:#166D20;
+}
+
+/* =========================
+   DESKTOP
+========================= */
+
+@media(min-width:769px){
+
+    .cards{
+        grid-template-columns:
+        repeat(auto-fit,minmax(240px,1fr));
+    }
+
+    .acciones-dia{
+        max-width:700px;
+    }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+    .menu{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+        overflow:visible;
+    }
+
+    .tab-btn{
+        width:100%;
+        padding:12px 8px;
+        font-size:.9rem;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+        gap:12px;
+    }
+
+    .card{
+        padding:18px;
+    }
+
+    .card span{
+        font-size:1.3rem;
+    }
+
+    .acciones-dia{
+        flex-direction:column;
+    }
+
+    #cerrarDia,
+    #eliminarUltimoCierre{
+        width:100%;
+    }
+
+}

@@ -1148,6 +1148,58 @@ if(
     guardarTodo();
 }
 
+document
+.getElementById(
+    "eliminarUltimoCierre"
+)
+?.addEventListener(
+    "click",
+    eliminarUltimoCierre
+);
+
+function eliminarUltimoCierre(){
+
+    if(cierres.length === 0){
+
+        alert(
+            "No hay cierres para eliminar."
+        );
+
+        return;
+    }
+
+    const ultimoCierre =
+    cierres[cierres.length - 1];
+
+    const confirmar =
+    confirm(
+
+`¿Eliminar este cierre?
+
+Fecha: ${ultimoCierre.fecha}
+
+Ventas: $${ultimoCierre.ventas}
+
+Ganancia: $${ultimoCierre.ganancia}
+
+Esta acción no se puede deshacer.`
+
+    );
+
+    if(!confirmar) return;
+
+    cierres.pop();
+
+    guardarTodo();
+
+    renderCierres();
+
+    crearGrafico();
+
+    alert(
+        "Último cierre eliminado."
+    );
+}
 // =========================
 // INICIO
 // =========================
